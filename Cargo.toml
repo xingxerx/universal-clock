@@ -1,0 +1,27 @@
+[package]
+name = "universal-clock"
+version = "0.1.0"
+edition = "2021"
+description = "One TAI timeline, many projections: UTC, TAI, GPS, TT, Unix, JD/MJD"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "universal_clock"
+path = "src/lib.rs"
+
+[[bin]]
+name = "universal-clock"
+path = "src/main.rs"
+
+# The core has no dependencies on purpose. Named time zones (the `tz` feature,
+# on by default) use `jiff`; depend with `default-features = false` to stay
+# dependency-free and use fixed offsets only.
+[features]
+default = ["tz"]
+tz = ["dep:jiff"]
+
+[dependencies]
+jiff = { version = "0.2", optional = true }
+
+[dev-dependencies]
+hifitime = "4"
