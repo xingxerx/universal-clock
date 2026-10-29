@@ -55,7 +55,7 @@ cargo run --release -- ntp
 | `universal-clock` | Show the current time in every scale |
 | `universal-clock watch` | Refresh every second (Ctrl+C to stop) |
 | `universal-clock ntp [SERVER...]` | Measure the system clock against one or more NTP servers (default `time.nist.gov`). `SERVER` is `HOST` or `HOST:PORT` |
-| `universal-clock local [ZONE...] [--locale xx]` | Local time in any zone. `ZONE` is an IANA name (`America/New_York`), a fixed offset (`+05:30`), `UTC`, or `local` (this computer; the default). `--locale en\|es\|fr\|de\|pt\|it\|ja\|zh` also prints the date as a person there would read it |
+| `universal-clock local [ZONE...] [--locale xx]` | Local time in any zone. `ZONE` is an IANA name (`America/New_York`), a fixed offset (`+05:30`), `UTC`, `QFLTL` (the shared reference zone, see below), or `local` (this computer; the default). `--locale en\|es\|fr\|de\|pt\|it\|ja\|zh` also prints the date as a person there would read it |
 | `universal-clock stamp [ZONE...]` | Print one JSON timestamp (`tai_ns`, UTC, and the local times) for other programs |
 | `universal-clock serve [--bind IP] [--ntp-port N] [--http-port N]` | Share this clock on your Tailscale network |
 | `universal-clock leap-check FILE` | Compare the built-in leap table with an IANA `leap-seconds.list` file |
@@ -81,6 +81,27 @@ updated `jiff` now and then.
 During a leap second the local label also shows second 60 (for example Tokyo
 shows `08:59:60`). That is exact for every zone whose offset is a whole number of
 minutes, which is all current zones.
+
+### The QFLTL zone
+
+`QFLTL` is a zone name for one reference zone shared by QFLTL and the rest of
+ATRIUM. It is an alias, not a new time scale: the instant is still the TAI
+timeline, and `QFLTL` forwards the offset question to a real zone, so leap
+seconds and daylight saving stay exact.
+
+```sh
+universal-clock local QFLTL
+```
+
+The real zone behind it is set in one place, the `QFLTL_ZONE` environment
+variable (an IANA name, a fixed offset, `UTC`, or `local`). When it is not set,
+the zone is `America/New_York`, the `DEFAULT_TARGET` constant in `src/qfltl.rs`
+(`UTC` when built without the `tz` feature). A bad `QFLTL_ZONE` is an error, not
+a silent fallback.
+
+```powershell
+$env:QFLTL_ZONE = "Asia/Tokyo"; universal-clock local QFLTL
+```
 
 ### Sharing timestamps with other programs
 
@@ -171,6 +192,7 @@ println!("{}", Locale::Ja.format(&local));           // 2026年10月25日 日曜
 | `snapshot` | Everything shown at one instant (terminal lines and JSON) |
 | `local` | `ZoneRules`, fixed offsets, `to_local`, `resolve_zone` |
 | `tz` | Named IANA zones via `jiff` (feature `tz`) |
+| `qfltl` | The `QFLTL` zone: a named alias that forwards to a real zone (`QFLTL_ZONE`) |
 | `locale` | Weekday and month names and date order for en, es, fr, de, pt, it, ja, zh |
 | `stamp` | The shared JSON timestamp (`tai_ns`) for other programs |
 | `ntp` | Minimal SNTP client |

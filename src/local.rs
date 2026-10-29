@@ -180,9 +180,12 @@ pub fn to_local(utc: &UtcInfo, zone: &dyn ZoneRules) -> Result<LocalTime, ZoneEr
     })
 }
 
-/// Turn user input into a zone: a fixed offset, `local`/`system`, or an IANA name.
+/// Turn user input into a zone: a fixed offset, `local`/`system`, `QFLTL`, or an IANA name.
 pub fn resolve_zone(spec: &str) -> Result<Box<dyn ZoneRules>, ZoneError> {
     let s = spec.trim();
+    if crate::qfltl::is_qfltl(s) {
+        return Ok(Box::new(crate::qfltl::QfltlZone::from_env()?));
+    }
     match FixedZone::parse(s) {
         Ok(f) => Ok(Box::new(f)),
         Err(e @ ZoneError::BadOffset(_)) => Err(e),
