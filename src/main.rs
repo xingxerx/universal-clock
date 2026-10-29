@@ -17,7 +17,7 @@ USAGE:
   universal-clock serve [--bind IP] [--ntp-port N] [--http-port N]
                                   share this clock on your Tailscale network (NTP on 12300, web page on 8787)
   universal-clock local [ZONE...] [--locale xx]
-                                  local time in any zone: America/New_York, Asia/Tokyo, +05:30, UTC, or local
+                                  local time in any zone: America/New_York, Asia/Tokyo, +05:30, UTC, QFLTL, or local
                                   --locale en|es|fr|de|pt|it|ja|zh also prints the date as a person there would read it
   universal-clock stamp [ZONE...] print one JSON timestamp (tai_ns + UTC + local times) for other programs
   universal-clock leap-check FILE compare the built-in leap table with an IANA leap-seconds.list file
