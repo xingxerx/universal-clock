@@ -111,7 +111,7 @@ impl Locale {
         let hms24 = format!("{:02}:{:02}:{:02}", d.hour, d.minute, d.second);
         match self {
             Locale::En => {
-                let h12 = if d.hour % 12 == 0 { 12 } else { d.hour % 12 };
+                let h12 = if d.hour.is_multiple_of(12) { 12 } else { d.hour % 12 };
                 let ampm = if d.hour < 12 { "AM" } else { "PM" };
                 format!("{day}, {mon} {}, {}, {h12}:{:02}:{:02} {ampm}", d.day, d.year, d.minute, d.second)
             }
