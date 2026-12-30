@@ -243,11 +243,11 @@ mod tests {
     #[test]
     fn host_header_allowlist() {
         let ip: IpAddr = "100.64.0.20".parse().unwrap();
-        for ok in ["100.64.0.20:8787", "100.64.0.20", "example-pc:8787", "example-pc", "example-pc.tail1234.ts.net:8787"] {
-            assert!(host_allowed(ok, ip, "example-pc"), "{ok}");
+        for ok in ["100.64.0.20:8787", "100.64.0.20", "example-pc:8787", "EXAMPLE-PC", "example-pc.tail1234.ts.net:8787"] {
+            assert!(host_allowed(ok, ip, "EXAMPLE-PC"), "{ok}");
         }
         for bad in ["evil.com", "evil.com:8787", "example-pc.evil.com", "100.64.0.21:8787", "", "example-pc.ts.net.evil.com"] {
-            assert!(!host_allowed(bad, ip, "example-pc"), "{bad}");
+            assert!(!host_allowed(bad, ip, "EXAMPLE-PC"), "{bad}");
         }
     }
 
